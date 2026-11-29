@@ -29,7 +29,7 @@
     "openapi:generate": "node scripts/generate-openapi.mjs"
   },
   "dependencies": {
-    "next": "^16.4.1",
+    "next": "^16.4.6",
     "panel-frame-ui": "^0.2.5",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
