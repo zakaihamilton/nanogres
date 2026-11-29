@@ -25,7 +25,8 @@
     "health:plan": "repnix setup --plan --format json",
     "health:dead-code": "knip",
     "health:duplication": "jscpd src",
-    "health:styles": "stylelint \"src/**/*.module.css\""
+    "health:styles": "stylelint \"src/**/*.module.css\"",
+    "openapi:generate": "node scripts/generate-openapi.mjs"
   },
   "dependencies": {
     "next": "^16.4.1",
