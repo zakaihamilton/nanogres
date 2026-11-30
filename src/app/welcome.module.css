@@ -131,7 +131,7 @@
   text-decoration: none;
   cursor: pointer;
   user-select: none;
-  box-shadow: 0 2px 8px rgb(22 115 93 / 25%);
+  box-shadow: 0 1px 2px rgb(22 115 93 / 18%);
   transition:
     transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
     filter 0.15s ease,
@@ -141,7 +141,7 @@
 .primaryButton:hover {
   filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgb(22 115 93 / 35%);
+  box-shadow: 0 2px 5px rgb(22 115 93 / 18%);
 }
 
 .primaryButton:active {
@@ -201,9 +201,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px 22px;
   flex-wrap: wrap;
-  margin-bottom: 40px;
+  margin-bottom: 34px;
 }
 
 .ctaPrimary {
@@ -212,7 +212,7 @@
   justify-content: center;
   gap: 10px;
   padding: 13px 26px;
-  border-radius: 9px;
+  border-radius: 7px;
   font-size: 14.5px;
   font-weight: 700;
   color: var(--on-green);
@@ -220,17 +220,16 @@
   border: 1px solid var(--green);
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgb(22 115 93 / 30%);
+  box-shadow: 0 1px 2px rgb(22 115 93 / 18%);
   transition:
     transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.15s ease,
-    box-shadow 0.15s ease;
+    filter 0.15s ease;
 }
 
 .ctaPrimary:hover {
   filter: brightness(1.08);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgb(22 115 93 / 40%);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgb(22 115 93 / 18%);
 }
 
 .ctaPrimary:active {
@@ -244,33 +243,18 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 22px;
-  border-radius: 9px;
-  font-size: 14.5px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 14px;
   font-weight: 650;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
   text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
-  transition:
-    transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .ctaSecondary:hover {
-  background: var(--surface-muted);
-  border-color: var(--ink-muted);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgb(0 0 0 / 8%);
-}
-
-.ctaSecondary:active {
-  transform: translateY(0) scale(0.97);
-  box-shadow: none;
+  color: var(--green-strong);
 }
 
 /* Product Showcase Window */
@@ -337,15 +321,23 @@
   gap: 6px;
   font-size: 11px;
   font-weight: 600;
-  color: var(--green-strong);
+  color: var(--ink-muted);
 }
 
 .statusLight {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 8px var(--green);
+  background: var(--ink-muted);
+}
+
+.previewNote {
+  max-width: 72ch;
+  margin: 14px auto 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: center;
 }
 
 .showcaseNav {
@@ -429,6 +421,71 @@
   font-size: 16px;
   font-weight: 700;
   color: var(--green);
+}
+
+.backupWorkflow {
+  margin: 0 0 20px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+}
+
+.backupWorkflowHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.backupWorkflowHeader > span {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.backupWorkflowSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.backupWorkflowSteps li {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.backupStepNumber {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.backupStepCopy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.backupStepCopy strong {
+  color: var(--ink);
+  font-size: 12px;
 }
 
 /* Mini Table */
@@ -793,42 +850,6 @@
   flex: 1;
 }
 
-/* Bottom CTA */
-.bottomCta {
-  margin: 64px 0 28px;
-  padding: 52px 28px;
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse at 50% 0%, var(--surface-green), transparent 75%), var(--surface);
-  border: 1px solid var(--line);
-  text-align: center;
-  box-shadow: var(--shadow-soft);
-}
-
-.bottomCta h2 {
-  font-size: clamp(24px, 3.5vw, 36px);
-  letter-spacing: -0.035em;
-  font-weight: 750;
-  margin: 0 0 10px;
-  color: var(--ink);
-}
-
-.bottomCta p {
-  color: var(--ink-soft);
-  font-size: 15px;
-  max-width: 520px;
-  margin: 0 auto 24px;
-  line-height: 1.6;
-}
-
-.bottomCtaActions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
 /* Footer */
 .footer {
   display: flex;
@@ -880,6 +901,40 @@
   transform: translateY(0) scale(0.97);
 }
 
+.brand:focus-visible,
+.navButton:focus-visible,
+.primaryButton:focus-visible,
+.ctaPrimary:focus-visible,
+.ctaSecondary:focus-visible,
+.showcaseTab:focus-visible,
+.copyButton:focus-visible,
+.footerLink:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--green) 60%, transparent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .brand:hover,
+  .navButton:hover,
+  .navButton:active,
+  .secondaryButton:hover,
+  .secondaryButton:active,
+  .primaryButton:hover,
+  .primaryButton:active,
+  .ctaPrimary:hover,
+  .ctaPrimary:active {
+    transform: none;
+  }
+}
+
 /* Responsive */
 @media (width <= 960px) {
   .cardGrid,
@@ -919,8 +974,7 @@
     padding: 36px 0 24px;
   }
 
-  .heroActions,
-  .bottomCtaActions {
+  .heroActions {
     flex-direction: column;
     width: 100%;
   }
@@ -948,6 +1002,11 @@
   .miniTableRowHeader span:nth-child(3),
   .miniTableRow span:nth-child(3) {
     display: none;
+  }
+
+  .backupWorkflowSteps {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .connectBox {

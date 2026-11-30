@@ -27,48 +27,44 @@ export default function WelcomePage() {
         <div className={styles.actions}>
           <ThemeControl />
           <Link className={styles.primaryButton} href="/login">
-            Open Dashboard <span aria-hidden="true">→</span>
+            Sign in <span aria-hidden="true">→</span>
           </Link>
         </div>
       </header>
 
       <section aria-labelledby="hero-title" className={styles.hero} id="overview">
-        <div className={styles.heroEyebrow}>Organization Database Console</div>
-        <h1 className={styles.heroTitle} id="hero-title">
-          A simpler, friendlier way to{" "}
-          <span className={styles.heroTitleAccent}>manage Postgres databases.</span>
+        <div className={styles.heroEyebrow}>Self-hosted PostgreSQL management</div>
+        <h1
+          aria-label="Manage PostgreSQL on your own VPS."
+          className={styles.heroTitle}
+          id="hero-title"
+        >
+          Manage PostgreSQL on your{" "}
+          <span className={styles.heroTitleAccent}>own VPS.</span>
         </h1>
         <p className={styles.heroIntro}>
-          Nanogres Studio gives you an intuitive control plane to manage databases, write queries in
-          a clean browser studio, copy connection snippets, and manage automated backups — all in
-          one place.
+          See databases, roles, queries, and backups in one control panel. PostgreSQL stays on your
+          VPS while routine operations use organization-scoped access.
         </p>
 
         <div className={styles.heroActions}>
           <Link className={styles.ctaPrimary} href="/login">
-            Open Dashboard <span aria-hidden="true">→</span>
+            Sign in <span aria-hidden="true">→</span>
           </Link>
+          <a className={styles.ctaSecondary} href="#capabilities">
+            Explore capabilities <span aria-hidden="true">↓</span>
+          </a>
         </div>
 
         <ProductShowcase />
+        <p className={styles.previewNote}>
+          Illustrative interface with sample data; it is not connected to your PostgreSQL server.
+        </p>
       </section>
 
       <CapabilitiesSection />
 
       <WhyNanogresSection />
-
-      <section aria-labelledby="cta-title" className={styles.bottomCta}>
-        <h2 id="cta-title">Ready to work with your databases?</h2>
-        <p>
-          Launch Nanogres Studio to explore your PostgreSQL databases, run queries, or configure
-          scheduled snapshots.
-        </p>
-        <div className={styles.bottomCtaActions}>
-          <Link className={styles.ctaPrimary} href="/login">
-            Open Dashboard <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
 
       <footer className={styles.footer}>
         <div className={styles.footerBrand}>
