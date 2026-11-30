@@ -61,12 +61,13 @@ export function ProductShowcase() {
         </div>
         <div className={styles.showcaseStatus}>
           <span className={styles.statusLight} />
-          <span>PostgreSQL Connected</span>
+          <span>Sample preview</span>
         </div>
       </div>
 
-      <div className={styles.showcaseNav}>
+      <div aria-label="Sample interface views" className={styles.showcaseNav} role="group">
         <button
+          aria-pressed={activeTab === "databases"}
           className={`${styles.showcaseTab} ${activeTab === "databases" ? styles.showcaseTabActive : ""}`}
           onClick={() => setActiveTab("databases")}
           type="button"
@@ -75,6 +76,7 @@ export function ProductShowcase() {
           Databases
         </button>
         <button
+          aria-pressed={activeTab === "query"}
           className={`${styles.showcaseTab} ${activeTab === "query" ? styles.showcaseTabActive : ""}`}
           onClick={() => setActiveTab("query")}
           type="button"
@@ -83,6 +85,7 @@ export function ProductShowcase() {
           SQL Studio
         </button>
         <button
+          aria-pressed={activeTab === "connect"}
           className={`${styles.showcaseTab} ${activeTab === "connect" ? styles.showcaseTabActive : ""}`}
           onClick={() => setActiveTab("connect")}
           type="button"
@@ -106,6 +109,36 @@ export function ProductShowcase() {
                   </strong>
                 </div>
               ))}
+            </div>
+
+            <div className={styles.backupWorkflow}>
+              <div className={styles.backupWorkflowHeader}>
+                <strong>Backup workflow</strong>
+                <span>Example</span>
+              </div>
+              <ol className={styles.backupWorkflowSteps}>
+                <li>
+                  <span className={styles.backupStepNumber}>01</span>
+                  <span className={styles.backupStepCopy}>
+                    <strong>Schedule</strong>
+                    <span>Daily snapshot</span>
+                  </span>
+                </li>
+                <li>
+                  <span className={styles.backupStepNumber}>02</span>
+                  <span className={styles.backupStepCopy}>
+                    <strong>Choose</strong>
+                    <span>Select a snapshot</span>
+                  </span>
+                </li>
+                <li>
+                  <span className={styles.backupStepNumber}>03</span>
+                  <span className={styles.backupStepCopy}>
+                    <strong>Restore</strong>
+                    <span>Into a new database</span>
+                  </span>
+                </li>
+              </ol>
             </div>
 
             <div className={styles.miniTable}>

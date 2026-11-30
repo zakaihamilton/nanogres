@@ -4,70 +4,70 @@ import styles from "../welcome.module.css";
 const CAPABILITIES = [
   {
     icon: "database" as const,
-    title: "Instant Database Operations",
+    title: "Create and inspect databases",
     description:
-      "Create, view, and organize databases with zero hassle. Inspect table schemas, row counts, column constraints, and storage sizes without memorizing catalog SQL.",
-    tags: ["1-Click Creation", "Schema Inspector"],
+      "Create databases, review table schemas, and check row counts, constraints, and storage sizes without writing catalog queries.",
+    tags: ["Database list", "Schema inspector"],
   },
   {
     icon: "sql" as const,
-    title: "Built-In Browser SQL Studio",
+    title: "Run SQL with query limits",
     description:
-      "Run queries in a clean editor equipped with execution timing, automatic row limits, and read-only transaction protection so you never accidentally modify production.",
-    tags: ["Query Guardrails", "CSV / JSON Export"],
+      "Use the browser editor to run queries with execution timing, row limits, and read-only transaction protection.",
+    tags: ["Execution timing", "CSV and JSON export"],
   },
   {
     icon: "terminal" as const,
-    title: "Ready-to-Use Connection Snippets",
+    title: "Configure application connections",
     description:
-      "Copy connection strings and driver boilerplate for Node.js, Python, Go, and .env configurations with a single click. Connect applications in seconds without guesswork.",
-    tags: ["Multi-Language", "One-Click Copy"],
+      "Copy connection examples for Node.js, Python, Go, psql, or .env files for the database role you selected.",
+    tags: ["Node.js, Python, Go", "Copyable examples"],
   },
   {
     icon: "backup" as const,
-    title: "Automated Backups & One-Click Restore",
+    title: "Schedule and restore backups",
     description:
-      "Scheduled snapshots keep your data safe. Restore any backup into a fresh database for testing or recovery with complete peace of mind.",
-    tags: ["Daily Snapshots", "Safe Clone & Restore"],
+      "Review scheduled snapshots and restore one into a new database for testing or recovery.",
+    tags: ["Daily snapshots", "Restore to a new database"],
   },
 ] as const;
 
 const WHY_NANOGRES_ITEMS = [
   {
     icon: "sparkle" as const,
-    title: "Frictionless Experience",
+    title: "Keep PostgreSQL on your VPS",
     description:
-      "Pre-configured and ready to use immediately. Manage your data directly without dealing with complicated server configurations.",
+      "Use Nanogres Studio to manage databases on the VPS you operate.",
   },
   {
     icon: "shield" as const,
-    title: "Safe by Default",
+    title: "Use query guardrails",
     description:
-      "Built-in query limit guardrails and read-only protection toggles safeguard against runaway queries and accidental data loss.",
+      "Set result limits and use read-only transaction protection when running queries.",
   },
   {
     icon: "activity" as const,
-    title: "Live Connection Telemetry",
+    title: "Review active connections",
     description:
-      "Track connection pool load in real time. Identify active sessions and cancel stalled queries with a single click.",
+      "See active sessions and cancel a stalled query from the control panel.",
   },
   {
     icon: "access" as const,
-    title: "Granular Access Control",
+    title: "Assign database roles",
     description:
-      "Easily manage database roles and assign permissions (read-only, manager, or admin) to keep production data strictly controlled.",
+      "Assign read-only, manager, or admin roles with permissions scoped to the database work a member needs.",
   },
   {
     icon: "server" as const,
-    title: "System Storage Visibility",
+    title: "Review storage and backup status",
     description:
-      "Monitor VPS disk usage, table space growth, and backup retention room without leaving the web dashboard.",
+      "Check VPS disk usage, table growth, and backup retention from the dashboard.",
   },
   {
     icon: "clock" as const,
-    title: "Blazing Fast & Lightweight",
+    title: "Check database activity at a glance",
     description:
-      "Constructed with pure SVG micro-charts and zero third-party chart bloat. Fast page loads and zero tracking scripts.",
+      "Review database, storage, connection, and backup status in one overview.",
   },
 ] as const;
 
@@ -81,10 +81,10 @@ export function CapabilitiesSection() {
       <div className={styles.sectionHeader}>
         <div className={styles.sectionEyebrow}>Product Capabilities</div>
         <h2 className={styles.sectionTitle} id="capabilities-title">
-          Everything You Need to Manage PostgreSQL
+          Database operations from one VPS control panel
         </h2>
         <p className={styles.sectionSubtitle}>
-          Designed to make everyday database operations fast, approachable, and error-free.
+          Inspect schemas, run queries, prepare connections, and restore snapshots in Nanogres Studio.
         </p>
       </div>
 
@@ -114,12 +114,12 @@ export function WhyNanogresSection() {
   return (
     <section aria-labelledby="why-title" className={styles.whySection} id="why-nanogres">
       <div className={styles.sectionHeader}>
-        <div className={styles.sectionEyebrow}>Built For Developers</div>
+        <div className={styles.sectionEyebrow}>Control and visibility</div>
         <h2 className={styles.sectionTitle} id="why-title">
-          Engineered for Simplicity and Reliability
+          Keep database access and status in view
         </h2>
         <p className={styles.sectionSubtitle}>
-          A modern, distraction-free environment tailored for teams that want to get work done.
+          Keep PostgreSQL on your VPS while your team reviews roles, query protections, connections, and backups in one place.
         </p>
       </div>
 
