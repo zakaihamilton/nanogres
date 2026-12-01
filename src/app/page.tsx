@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ProductSwitcher } from "panel-frame-ui";
 import { ThemeControl } from "@/components/theme/theme-control";
-import { SUITE_PRODUCTS, SUITE_PRODUCT_LINKS_DISABLED } from "@/lib/suite-products";
 import { ProductShowcase } from "./welcome/product-showcase";
 import { CapabilitiesSection, WhyNanogresSection } from "./welcome/welcome-sections";
 import styles from "./welcome.module.css";
@@ -16,12 +14,6 @@ export default function WelcomePage() {
           <span>nanogres</span>
         </Link>
         <nav aria-label="Main navigation" className={styles.navPills}>
-          <ProductSwitcher
-            className="pf-product-switcher-public"
-            currentProductId="nanogres"
-            disabled={SUITE_PRODUCT_LINKS_DISABLED}
-            products={SUITE_PRODUCTS}
-          />
           <a className={styles.navButton} href="#overview">
             Overview
           </a>
