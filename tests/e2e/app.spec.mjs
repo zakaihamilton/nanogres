@@ -79,7 +79,7 @@ test("welcome, sign-in route, and protected dashboard entry are discoverable", a
   await page.goto("/");
   await expect(
     page.getByRole("heading", {
-      name: "A simpler, friendlier way to manage Postgres databases.",
+      name: "Manage PostgreSQL on your own VPS.",
     }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Open Dashboard" }).first().click();
