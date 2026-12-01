@@ -82,7 +82,7 @@ test("welcome, sign-in route, and protected dashboard entry are discoverable", a
       name: "Manage PostgreSQL on your own VPS.",
     }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Open Dashboard" }).first().click();
+  await page.getByRole("link", { name: "Sign in" }).first().click();
   await expect(page).toHaveURL(/127\.0\.0\.1:4311\/oauth\/authorize/);
   await expect(page.getByRole("heading", { name: "Perminister test sign-in" })).toBeVisible();
   await expect(page.getByLabel("Password")).toHaveCount(0);
