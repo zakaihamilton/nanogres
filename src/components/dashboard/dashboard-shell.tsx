@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DashboardShell as PanelFrameDashboardShell } from "panel-frame-ui";
+import { DashboardShell as PanelFrameDashboardShell, ProductSwitcher } from "panel-frame-ui";
 import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
 import { ThemeControl } from "@/components/theme/theme-control";
+import { SUITE_PRODUCTS, SUITE_PRODUCT_LINKS_DISABLED } from "@/lib/suite-products";
 import { CommandPalette } from "@/components/ui/command-palette";
 import { ToastProvider } from "@/components/ui/toast";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -151,6 +152,13 @@ export function DashboardShell({
             <Image alt="" className={styles.brandMark} src="/brand-icon.png" width={32} height={32} />
             <span className={styles.brandName}>nanogres</span>
           </span>
+        }
+        productSwitcher={
+          <ProductSwitcher
+            currentProductId="nanogres"
+          disabled={SUITE_PRODUCT_LINKS_DISABLED}
+            products={SUITE_PRODUCTS}
+          />
         }
         sidebarContext={
           <OrganizationSwitcher

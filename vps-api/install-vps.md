@@ -21,7 +21,9 @@ rules.
    PgBouncer directory and enables two TLS listeners: port 6432 uses transaction pooling for app
    traffic; port 6433 uses session pooling for schema migrations. The installer disables Ubuntu's
    generic `pgbouncer.service` when the Nanogres listeners are activated. Certificate renewals copy
-   the new files and reload both listeners.
+   the new files and reload both listeners. The deploy hook checks the certificate SAN before copying
+   it into PgBouncer, so renewals for other Certbot certificates on the VPS leave the PostgreSQL
+   listeners' certificate intact while Nginx is still reloaded.
 4. Install `nginx-nanogres.conf`, run `nginx -t`, then reload Nginx. The API proxy listens on 8443;
    port 443 stays assigned to the existing TURN server. The 5 MiB request limit allows the dashboard's
    4 MiB restore chunks through Nginx.
