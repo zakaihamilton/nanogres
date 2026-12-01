@@ -1,20 +1,6 @@
 @import "panel-frame-ui/styles.css";
 
 :root {
-  --pf-background: var(--canvas);
-  --pf-surface: var(--surface);
-  --pf-surface-raised: var(--surface-raised);
-  --pf-text: var(--ink);
-  --pf-muted: var(--ink-muted);
-  --pf-border: var(--line);
-  --pf-accent: var(--green);
-  --pf-accent-contrast: var(--on-green);
-  --pf-danger: var(--red);
-  --pf-danger-surface: var(--red-pale);
-  --pf-success: var(--green);
-  --pf-success-surface: var(--surface-green);
-  --pf-warning: var(--amber);
-  --pf-warning-surface: var(--amber-pale);
   color-scheme: light dark;
   --canvas: light-dark(#f5f7f5, #101714);
   --surface: light-dark(#ffffff, #161f1b);
@@ -37,20 +23,20 @@
   --red: light-dark(#a84e4c, #e1978e);
   --red-pale: light-dark(#fae9e7, #3b2524);
   --shadow-soft: light-dark(0 12px 32px rgb(25 48 38 / 5%), 0 12px 32px rgb(0 0 0 / 18%));
-  --pf-background: var(--canvas);
-  --pf-surface: var(--surface);
-  --pf-surface-raised: var(--surface-raised);
-  --pf-text: var(--ink);
-  --pf-muted: var(--ink-muted);
-  --pf-border: var(--line);
+  --pf-background: var(--pf-suite-background);
+  --pf-surface: var(--pf-suite-surface);
+  --pf-surface-raised: var(--pf-suite-surface-raised);
+  --pf-text: var(--pf-suite-text);
+  --pf-muted: var(--pf-suite-muted);
+  --pf-border: var(--pf-suite-border);
   --pf-accent: var(--green);
   --pf-accent-contrast: var(--on-green);
-  --pf-danger: var(--red);
-  --pf-danger-surface: var(--red-pale);
-  --pf-success: var(--green-strong);
-  --pf-success-surface: var(--green-pale);
-  --pf-warning: var(--amber);
-  --pf-warning-surface: var(--amber-pale);
+  --pf-danger: var(--pf-suite-danger);
+  --pf-danger-surface: var(--pf-suite-danger-surface);
+  --pf-success: var(--pf-suite-success);
+  --pf-success-surface: var(--pf-suite-success-surface);
+  --pf-warning: var(--pf-suite-warning);
+  --pf-warning-surface: var(--pf-suite-warning-surface);
 }
 
 :root[data-theme="light"] {

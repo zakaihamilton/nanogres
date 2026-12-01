@@ -32,7 +32,7 @@ export interface StoredIdempotentResponse {
   expiresAt: number;
 }
 
-export interface IdempotencyStore {
+interface IdempotencyStore {
   get(
     scopedKey: string,
   ): Promise<StoredIdempotentResponse | undefined> | StoredIdempotentResponse | undefined;

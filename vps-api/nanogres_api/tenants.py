@@ -400,7 +400,7 @@ def list_roles(organization_id: object) -> list[dict[str, object]]:
                  ) AS "migrationRole",
                  (
                    SELECT COALESCE(
-                     json_agg(substr(d.datname, {len(prefix) + 1}) ORDER BY d.datname),
+                     json_agg(d.datname ORDER BY d.datname),
                      '[]'::json
                    )
                    FROM pg_database d
