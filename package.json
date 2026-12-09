@@ -29,7 +29,7 @@
     "openapi:generate": "node scripts/generate-openapi.mjs"
   },
   "dependencies": {
-    "next": "^16.4.6",
+    "next": "^16.5.1",
     "panel-frame-ui": "^0.2.7",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
@@ -45,7 +45,7 @@
     "axe-core": "^4.14.0",
     "jscpd": "^5.4.2",
     "knip": "^6.44.1",
-    "repnix": "^1.1.0",
+    "repnix": "^1.2.0",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^6.0.3"
