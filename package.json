@@ -48,7 +48,7 @@
     "c8": "^12.0.0",
     "jscpd": "^5.4.2",
     "knip": "^6.44.1",
-    "repnix": "^1.3.0",
+    "repnix": "^1.3.1",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0",
     "syncpack": "^15.5.0",
