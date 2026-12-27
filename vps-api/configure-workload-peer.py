@@ -52,7 +52,7 @@ def plan(org, database, roles, hba, ident, configs, users):
         raise ValueError("Provide distinct roles")
     for name in [database, *roles]:
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,36}", name):
-            raise ValueError("Invalid logical name")
+            raise ValueError(f"Invalid logical name: {name!r}")
     prefix = "n" + hashlib.sha256(org.lower().encode()).hexdigest()[:24] + "_"
     db, names = prefix + database, [prefix + role for role in roles]
     marker = "nanogres-workload-peer-" + hashlib.sha256(db.encode()).hexdigest()[:16]
@@ -111,8 +111,9 @@ def main():
             raise SystemExit("Pooler must run as the postgres OS account.")
     changes, db, roles = plan(args.organization_id, args.database, args.role, hba, ident, configs, users)
     role_list = ",".join("'" + role + "'" for role in roles)
-    if sql(f"SELECT count(*) FROM pg_roles WHERE rolname IN ({role_list}) AND rolcanlogin AND NOT rolsuper AND NOT rolbypassrls AND has_database_privilege(rolname, '{db}', 'CONNECT')") != str(len(roles)):
-        raise SystemExit("Role or database privileges did not pass validation.")
+    count = sql(f"SELECT count(*) FROM pg_roles WHERE rolname IN ({role_list}) AND rolcanlogin AND NOT rolsuper AND NOT rolbypassrls AND has_database_privilege(rolname, '{db}', 'CONNECT')")
+    if count != str(len(roles)):
+        raise SystemExit(f"Role or database privileges did not pass validation: database={db}, roles={roles}, matching={count}.")
     print(f"Scoped peer mapping for {db} and {len(roles)} roles; {len(changes)} files.")
     if not args.apply:
         print("Dry run. Use --apply to write and reload.")
