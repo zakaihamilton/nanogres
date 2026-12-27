@@ -34,6 +34,22 @@ The Node.js client creates an ephemeral SSH keypair, requests workload credentia
 
 The protocol must stay additive during rollout: existing password-based listeners remain available while the dedicated certificate listeners are introduced and validated. The passwordless path is enabled only after the VPS listeners and organization grants are ready.
 
+## Local peer authentication for workload poolers
+
+Certificate authentication at PgBouncer does not supply a password for its
+PostgreSQL connection. The VPS administrator can opt specific database roles
+into local peer authentication with `vps-api/configure-workload-peer.py`.
+The helper maps the existing PostgreSQL OS account to those exact roles for
+one physical database. It leaves TCP authentication and other database
+routes unchanged. The workload listeners still require client certificates.
+
+Run the helper as root after creating the roles. Provide the organization,
+logical database, and each authorized logical role. The default is a dry run.
+Add `--apply` to write the configuration, validate PostgreSQL's authentication
+files, and reload the affected services. A root-only backup is retained under
+`/root`. Reapply the mapping after running the VPS installer, which replaces
+the pooler configuration files.
+
 ## Rollout and recovery
 
 1. Install the client CA, loopback-only PgBouncer listeners, a dedicated loopback-only SSH service, and the WebSocket bridge on the VPS. Keep the existing HTTPS firewall rule; do not expose SSH or workload PgBouncer ports.

@@ -169,6 +169,9 @@ fi
 printf '"nanogres_pgbouncer_auth" "%s"\n' "$PGBOUNCER_AUTH_PASSWORD" > /etc/nanogres/pgbouncer-users.txt
 chown root:postgres /etc/nanogres/pgbouncer-users.txt
 chmod 0640 /etc/nanogres/pgbouncer-users.txt
+if [ ! -e /var/lib/nanogres/workload-pgbouncer-users.txt ]; then
+  install -o root -g postgres -m 0640 /etc/nanogres/pgbouncer-users.txt /var/lib/nanogres/workload-pgbouncer-users.txt
+fi
 
 runuser -u postgres -- psql -X -v ON_ERROR_STOP=1 -d postgres <<SQL
 DO \$nanogres\$
