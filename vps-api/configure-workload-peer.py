@@ -93,11 +93,16 @@ def plan(org, database, roles, hba, ident, configs, users):
     return result, db, names
 
 
+def logical_name(value):
+    # Logical names cannot contain hyphens. Accept their CLI-friendly spelling.
+    return value.replace("-", "_")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--organization-id", required=True)
-    parser.add_argument("--database", required=True)
-    parser.add_argument("--role", action="append", required=True)
+    parser.add_argument("--database", required=True, type=logical_name, help="Logical name, with underscores or hyphens")
+    parser.add_argument("--role", action="append", required=True, type=logical_name, help="Logical role name, with underscores or hyphens")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     if os.geteuid() != 0:
