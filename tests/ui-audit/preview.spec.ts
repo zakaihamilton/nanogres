@@ -7,7 +7,10 @@ const config = JSON.parse(readFileSync("ui-preview.config.json", "utf8")) as {
 };
 
 // References are generated and checked in the pinned Linux Playwright image.
-test.skip(process.platform !== "linux", "Visual references use the pinned Linux image.");
+test.skip(
+  process.platform !== "linux" || process.env.RUN_UI_VISUAL !== "1",
+  "Visual references are checked in the pinned Linux image.",
+);
 
 for (const screen of config.screens) {
   test(`UI preview ${screen.name}`, async ({ page, context }) => {
