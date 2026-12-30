@@ -2,7 +2,7 @@ name: UI design and visual audit
 
 on:
   push:
-    branches: [main, "codex/ui-audit-rollout"]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -22,11 +22,16 @@ jobs:
         with:
           node-version: 24.22.2
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec ui-preview record --write
-      - run: pnpm exec playwright test --config=playwright.ui-audit.config.ts --update-snapshots=all
+      - run: pnpm health:ui
+      - run: pnpm health:visual
+        env:
+          RUN_UI_VISUAL: "1"
       - uses: actions/upload-artifact@v4
+        if: failure()
         with:
-          name: ui-audit-references
+          name: ui-audit-diagnostics
+          include-hidden-files: true
+          if-no-files-found: ignore
           path: |
-            ui-preview.baseline.json
-            tests/ui-audit/__screenshots__
+            .ui-preview/artifacts/
+            test-results/

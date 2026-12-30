@@ -12,6 +12,7 @@ export default defineConfig({
   snapshotPathTemplate: "{testDir}/__screenshots__/{projectName}/{arg}{ext}",
   updateSnapshots: "none",
   workers: 1,
+  timeout: 90000,
   use: { baseURL: config.baseURL },
   projects: config.viewports.map((viewport) => ({
     name: viewport.name,
