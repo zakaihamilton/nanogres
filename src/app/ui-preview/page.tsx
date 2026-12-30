@@ -5,12 +5,16 @@ export const metadata = {
   title: "UI preview · Nanogres",
 };
 
-export default function UiPreviewPage() {
+export default async function UiPreviewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ screen?: string; scenario?: string }>;
+}) {
   if (
     process.env.NODE_ENV !== "development" &&
     process.env.VERCEL_ENV !== "preview"
   ) {
     notFound();
   }
-  return <PreviewClient />;
+  return <PreviewClient initial={await searchParams} />;
 }

@@ -281,13 +281,17 @@ function DeleteConfirmationPreview({
   );
 }
 
-export default function PreviewClient() {
+export default function PreviewClient({ initial }: { initial?: { screen?: string; scenario?: string } }) {
   const toolbarTheme = usePreviewToolbarTheme();
-  const [screen, setScreen] = useState("overview");
+  const [screen, setScreen] = useState(
+    screens.find((item) => item.value === initial?.screen)?.value ?? "overview",
+  );
   const [previewNotice, setPreviewNotice] = useState<string | null>(null);
   const [deleteDatabase, setDeleteDatabase] = useState("event_store");
   const [previewBackup, setPreviewBackup] = useState("app_main");
-  const [previewScenario, setPreviewScenario] = useState<PreviewScenario>("healthy");
+  const [previewScenario, setPreviewScenario] = useState<PreviewScenario>(
+    scenarioOptions.find((item) => item.value === initial?.scenario)?.value ?? "healthy",
+  );
   const restoreDeleteFocus = useRef(false);
 
   useEffect(() => {
@@ -353,7 +357,7 @@ export default function PreviewClient() {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-preview-screen={screen}>
       <PreviewToolbar
         note="Synthetic data only. Some actions simulate a result; others are disabled. Nothing reaches the system."
         subtitle="Nanogres screens · local preview · no sign-in required"

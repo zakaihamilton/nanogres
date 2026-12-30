@@ -16,3 +16,5 @@ AGENTS.md
 out/
 dist/
 .DS_Store
+
+.ui-preview/
