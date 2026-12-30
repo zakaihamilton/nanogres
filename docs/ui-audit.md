@@ -7,3 +7,5 @@ For an intentional design change, inspect the preview and record a new baseline 
 Run screenshot comparisons with `RUN_UI_VISUAL=1 pnpm health:visual` in the pinned Linux Playwright image named in `.github/workflows/ui-audit.yml`. References are in `tests/ui-audit/__screenshots__`.
 
 For intentional screenshot updates, run `pnpm exec playwright test --config=playwright.ui-audit.config.ts --update-snapshots=all` in the pinned image, review the images, and rerun the comparisons.
+
+The pinned UI Preview Kit patch handles requests closing during browser teardown and compares font-family values using the current browser’s serialization. Remove the patch after adopting a release containing both fixes.
