@@ -1,0 +1,32 @@
+name: UI design and visual audit
+
+on:
+  push:
+    branches: [main, "codex/ui-audit-rollout"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.64.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.2
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec ui-preview record --write
+      - run: pnpm exec playwright test --config=playwright.ui-audit.config.ts --update-snapshots=all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-audit-references
+          path: |
+            ui-preview.baseline.json
+            tests/ui-audit/__screenshots__
