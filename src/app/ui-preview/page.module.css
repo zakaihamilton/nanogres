@@ -29,9 +29,8 @@
 .screenControl :global(.pf-select-trigger) {
   width: 100%;
   min-width: 152px;
-  height: 40px;
   min-height: 40px;
-  padding: 0 30px 0 11px;
+  padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -39,6 +38,17 @@
   cursor: pointer;
   font-size: 12px;
   font-weight: 650;
+}
+
+.screenControl :global(.pf-select-current-value) {
+  flex: 1;
+}
+
+.screenControl :global(.pf-select-current-value > span:last-child) {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
 }
 
 .screenControl :global(.pf-select-trigger:focus-visible) {
@@ -79,8 +89,17 @@
 }
 
 @media (width <= 620px) {
+  .page :global(.ui-preview-toolbar__controls) {
+    display: grid;
+    flex: 1 1 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
   .screenControl {
-    flex: 1 1 140px;
+    display: grid;
+    min-width: 0;
+    gap: 4px;
   }
 
   .screenControl :global(.pf-select-field) {
@@ -90,6 +109,7 @@
 
   .screenControl :global(.pf-select-trigger) {
     min-width: 0;
+    gap: 6px;
   }
 
   .previewAction {
