@@ -162,9 +162,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-patchedDependencies:
-  ui-preview-kit@0.2.2: 2d9a93ad8cc32b4cde30251cece79d8c0c6e78d2ba55ab45b579352d6ea50061
-
 importers:
 
   .:
@@ -185,8 +182,8 @@ importers:
         specifier: ^0.0.1
         version: 0.0.1
       ui-preview-kit:
-        specifier: 0.2.2
-        version: 0.2.2(patch_hash=2d9a93ad8cc32b4cde30251cece79d8c0c6e78d2ba55ab45b579352d6ea50061)(react@19.3.1)
+        specifier: 0.2.3
+        version: 0.2.3(react@19.3.1)
     devDependencies:
       '@biomejs/biome':
         specifier: 2.6.6
@@ -1986,8 +1983,8 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  ui-preview-kit@0.2.2:
-    resolution: {integrity: sha512-hiwRSIUVZBZuSsA440YrAeIuXMZPBRtZuNV4pxmhnYi1boVLef4MSd2PCU7Q5CwBL24jhw982dz+lqkXaSMolA==}
+  ui-preview-kit@0.2.3:
+    resolution: {integrity: sha512-dXeDNjARPpaGqz5m5Q4U7IvygRBAG3ETKluJii9qDgbDiVJqmefbEmBYHafIttTLtw3wUDZR7xadbkYutxWDBg==}
     hasBin: true
     peerDependencies:
       react: '>=19.0.0 <20'
@@ -3656,7 +3653,7 @@ snapshots:
 
   typescript@6.0.3: {}
 
-  ui-preview-kit@0.2.2(patch_hash=2d9a93ad8cc32b4cde30251cece79d8c0c6e78d2ba55ab45b579352d6ea50061)(react@19.3.1):
+  ui-preview-kit@0.2.3(react@19.3.1):
     dependencies:
       react: 19.3.1
 
